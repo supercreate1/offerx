@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>OfferX — Diwali Sale</title>
-<meta name="description" content="Diwali Dhamaka sale: up to 97% off kitchen, home and electronics. Free delivery above ₹500, 7 day returns, secure Cashfree payments.">
+<meta name="description" content="Diwali Dhamaka sale: up to 97% off kitchen, home and electronics. Free delivery, no extra charges, 7 day returns, secure Cashfree payments.">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 <style>
@@ -20,6 +20,7 @@ header{background:linear-gradient(180deg,#2f7bf5,#2469e8);position:sticky;top:0;
 .logo{display:flex;flex-direction:column;line-height:1}
 .logo b{font-size:19px;font-style:italic;color:#fff;font-weight:900;letter-spacing:-.4px}
 .logo span{font-size:8.5px;font-style:italic;color:var(--yellow);font-weight:700;margin-top:2px}
+.logimg{height:26px;object-fit:contain;display:block}
 .hright{display:flex;align-items:center;gap:14px}.hright .ico{color:#fff;font-size:17px;position:relative}
 .badge{position:absolute;top:-6px;right:-8px;background:var(--red);color:#fff;font-size:9px;font-weight:700;min-width:15px;height:15px;border-radius:9px;display:flex;align-items:center;justify-content:center;border:1.5px solid #2469e8;padding:0 3px}
 .searchwrap{padding:4px 12px 10px}
@@ -176,24 +177,24 @@ const PRODUCTS=[
 ];
 const CATS=["All","Offer Zone","Mobiles","Fashion","Electronics","Appliances","Home","Personal Care","Toys & Baby","Furniture","Flights & Hotel","Sports","Grocery","Insurance","Gift Cards"];
 const ICON={All:"🏷️","Offer Zone":"🎁",Mobiles:"📱",Fashion:"👕",Electronics:"🎧",Appliances:"🔌",Home:"🛋️","Personal Care":"🧴","Toys & Baby":"🧸",Furniture:"🪑","Flights & Hotel":"✈️",Sports:"🏏",Grocery:"🥦",Insurance:"🛡️","Gift Cards":"💳"};
-const GST_RATE=0.18,SHIP_FREE_ABOVE=500,SHIP_FEE=49,HANDLING=19;
-let cart=JSON.parse(localStorage.getItem("ox4_cart")||"{}");
-let cat="All",q="",view="home",curId=null,thumb=0,busy=false,addr=JSON.parse(localStorage.getItem("ox4_addr")||"null");
+const GST_RATE=0,SHIP_FREE_ABOVE=0,SHIP_FEE=0,HANDLING=0;
+let cart=JSON.parse(localStorage.getItem("ox5_cart")||"{}");
+let cat="All",q="",view="home",curId=null,thumb=0,busy=false,addr=JSON.parse(localStorage.getItem("ox5_addr")||"null");
 const app=document.getElementById("app"),sheet=document.getElementById("sheet");
 const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 const sub=()=>Object.entries(cart).reduce((a,[id,n])=>{const p=PRODUCTS.find(x=>x.id==id);return a+p.p*n},0);
 const mrpTotal=()=>Object.entries(cart).reduce((a,[id,n])=>{const p=PRODUCTS.find(x=>x.id==id);return a+p.mrp*n},0);
 const gst=()=>Math.round(sub()*GST_RATE);
-const ship=()=>sub()===0?0:sub()>=SHIP_FREE_ABOVE?0:SHIP_FEE;
-const grand=()=>sub()+gst()+ship()+(sub()?HANDLING:0);
-const save=()=>localStorage.setItem("ox4_cart",JSON.stringify(cart));
+const ship=()=>SHIP_FEE;
+const grand=()=>sub()+gst()+ship()+HANDLING;
+const save=()=>localStorage.setItem("ox5_cart",JSON.stringify(cart));
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800)}
 function add(id,silent){cart[id]=(cart[id]||0)+1;save();badges();if(!silent)toast("Added to cart");if(view==="cart")render()}
 function setQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();badges();render()}
 function badges(){document.querySelectorAll("#hb,#nb").forEach(e=>e.textContent=cnt())}
 function header(){return `<header><div class="hbar"><div class="hleft"><button class="burger" onclick="menu()"><i></i><i></i><i></i></button>
-<a class="logo" href="#" onclick="go('home');return false"><b>OfferX</b><span>Diwali Sale ✦</span></a></div>
+<a class="logo" href="#" onclick="go('home');return false"><img class="logimg" src="https://offerx-diwali.vercel.app/assets/images/logo.png" alt="OfferX" onerror="this.parentNode.innerHTML='<b>OfferX</b><span>Diwali Sale ✦</span>'"></a></div>
 <div class="hright"><span class="ico" onclick="menu()">👤</span><a class="ico" href="#" onclick="go('cart');return false">🛒<span class="badge" id="hb">${cnt()}</span></a></div></div>
 <div class="searchwrap"><div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 <input placeholder="Search for Products, Brands and More" value="${q}" oninput="onSearch(this.value)"></div></div></header>`}
@@ -216,8 +217,8 @@ function home(){return `<main><div class="cats">${CATS.map(c=>`<button class="ca
 <div class="banner"><img src="https://offerx-diwali.vercel.app/assets/images/bn1.jpg" onerror="this.remove()"><div class="bt"><h2>Diwali Dhamaka<br>Bank Offer</h2><p>10% instant discount on HDFC cards</p><em>SHOP NOW →</em></div></div>
 <div class="deals"><div><div class="dt">Deals of the Day</div><div class="timer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="timer">--:--</span></div></div><span class="live">SALE IS LIVE</span></div>
 <div class="grid" id="grid"></div>
-<div class="trust"><div><b>🚚</b>Free Delivery<br>above ₹${SHIP_FREE_ABOVE}</div><div><b>↩️</b>7 Day Returns<br>no questions</div><div><b>🔒</b>Secure payment<br>via Cashfree</div></div>
-<div class="sect"><h3>Why shop the Diwali Sale</h3><p>Every order is covered by our 7-day replacement promise, GST invoice and doorstep delivery in two days across 19,000+ pincodes.</p>
+<div class="trust"><div><b>🚚</b>Free Delivery<br>on all orders</div><div><b>↩️</b>7 Day Returns<br>no questions</div><div><b>🔒</b>Secure payment<br>via Cashfree</div></div>
+<div class="sect"><h3>Why shop the Diwali Sale</h3><p>Every order is covered by our 7-day replacement promise and doorstep delivery in two days across 19,000+ pincodes. No GST, no shipping fee, no handling charge.</p>
 <a class="link" href="#" onclick="legal('delivery');return false">Delivery terms →</a> &nbsp; <a class="link" href="#" onclick="legal('shipping');return false">Shipping policy →</a></div>
 <div class="foot"><b>OfferX — Diwali Sale</b>Mobiles · Fashion · Electronics · Home · Appliances · Grocery · Toys &amp; Baby<div style="margin-top:10px;opacity:.7">Payments secured by Cashfree. © 2026 OfferX.</div></div></main>`}
 function pick(c){cat=c;renderList();document.querySelectorAll(".cat").forEach(e=>e.classList.toggle("on",e.querySelector(".cn").textContent===c));if(c!=="All")toast("Showing "+c)}
@@ -229,14 +230,14 @@ ${p.i.length>1?`<div class="thumbs">${p.i.map((u,k)=>`<img src="${u}" class="${k
 <div class="pbody"><div class="ptitle">${p.t}</div>
 <div class="prow"><span class="price">${money(p.p)}</span><span class="mrp">${money(p.mrp)}</span><span class="off">${o}% off</span><span class="assured" style="margin-left:auto">f<span>Assured</span></span></div>
 <div class="row" style="margin-top:9px"><span class="rate">${p.r} ★</span><span class="rcount">${p.rc.toLocaleString("en-IN")} Ratings &amp; ${p.rv.toLocaleString("en-IN")} Reviews</span></div>
-<div class="pincheck">📦 Delivery by <b>Tomorrow, 7 PM</b> · Free above ₹${SHIP_FREE_ABOVE}</div>
+<div class="pincheck">📦 Delivery by <b>Tomorrow, 7 PM</b> · Free</div>
 <div class="block"><h5>Available offers</h5><ul>
 <li><span class="g">🏷️</span><span><b>Bank Offer</b> 10% instant discount on HDFC Bank Credit Card, up to ₹1,500 — <a class="link" href="#" onclick="legal('tnc');return false">T&amp;C</a></span></li>
-<li><span class="g">🏷️</span><span><b>Special Price</b> Get extra 12% off, price inclusive of GST</span></li>
+<li><span class="g">🏷️</span><span><b>Special Price</b> Get extra 12% off on the listed price</span></li>
 <li><span class="g">🏷️</span><span><b>Diwali Combo</b> Buy 2 items get extra ₹200 off</span></li>
 <li><span class="g">💳</span><span><b>No Cost EMI</b> from ${money(p.p/6)}/month on select cards</span></li></ul></div>
-<div class="block"><h5>Highlights</h5>${p.spec.map(s=>`<p>• ${s}</p>`).join("")}<p>• Sold by <b>${p.seller}</b></p><p>• GST invoice available</p></div>
-<div class="block"><h5>Delivery &amp; services</h5><p>🚚 Free delivery above ₹${SHIP_FREE_ABOVE}, else ₹${SHIP_FEE}.</p><p>↩️ 7 day replacement, <a class="link" href="#" onclick="legal('returns');return false">read policy</a>.</p><p>🔒 Prepaid only — UPI, cards, net banking or wallet via Cashfree.</p></div>
+<div class="block"><h5>Highlights</h5>${p.spec.map(s=>`<p>• ${s}</p>`).join("")}<p>• Sold by <b>${p.seller}</b></p></div>
+<div class="block"><h5>Delivery &amp; services</h5><p>🚚 Free delivery on all orders.</p><p>↩️ 7 day replacement, <a class="link" href="#" onclick="legal('returns');return false">read policy</a>.</p><p>🧾 No GST, shipping or handling charges.</p><p>🔒 Prepaid only — UPI, cards, net banking or wallet via Cashfree.</p></div>
 <div class="block"><h5>Ratings &amp; Reviews</h5>
 <div class="row" style="gap:14px;align-items:flex-start"><div style="text-align:center"><div style="font-size:26px;font-weight:700">${p.r}<span style="font-size:14px">★</span></div><div style="font-size:10px;color:#888">${p.rc.toLocaleString("en-IN")} ratings</div></div>
 <div style="flex:1">${dist.map(([s,n,pc])=>`<div class="bar"><span>${s}★</span><div class="track"><div class="fill" style="width:${pc}%"></div></div><span>${n}</span></div>`).join("")}</div></div>
@@ -255,12 +256,10 @@ ${ids.map(id=>{const p=PRODUCTS.find(x=>x.id==id);return `<div class="cartitem">
 <div class="pricedet"><h5>PRICE DETAILS</h5>
 <div class="pr"><span>Price (${cnt()} items)</span><span>${money(mrpTotal())}</span></div>
 <div class="pr"><span>Discount</span><span class="free">− ${money(mrpTotal()-sub())}</span></div>
-<div class="pr"><span>GST (${GST_RATE*100}%)</span><span>+ ${money(gst())}</span></div>
-<div class="pr"><span>Handling fee</span><span>+ ${money(HANDLING)}</span></div>
-<div class="pr"><span>Shipping</span><span class="${ship()?'':'free'}">${ship()?money(ship()):"Free"}</span></div>
+<div class="pr"><span>Delivery</span><span class="free">Free</span></div>
 <div class="tot"><span>Total Amount</span><span>${money(grand())}</span></div>
 <div class="saved">You save ${money(mrpTotal()-sub())} on this order</div>
-<div style="font-size:10.5px;color:#888;margin-top:8px">Prepaid orders only. Free shipping above ₹${SHIP_FREE_ABOVE}. <a class="link" href="#" onclick="legal('shipping');return false">Shipping terms</a></div></div>
+<div style="font-size:10.5px;color:#888;margin-top:8px">Prepaid orders only. Free delivery, no GST and no handling fee. <a class="link" href="#" onclick="legal('shipping');return false">Shipping terms</a></div></div>
 <button class="btnblock" onclick="go('checkout')">CONTINUE TO CHECKOUT</button>
 <div class="foot"><b>Safe &amp; secure payments</b>UPI · Cards · Net Banking · Wallets · Pay Later — powered by Cashfree</div></main>`}
 function checkout(){if(!cnt())return cartPage();const a=addr||{};
@@ -283,11 +282,9 @@ return `<main><div class="crumb"><span class="backbtn" onclick="go('cart')">←<
 <div class="pricedet"><h5>BILL SUMMARY</h5>
 <div class="rowline"><span>Items (${cnt()})</span><b>${money(mrpTotal())}</b></div>
 <div class="rowline"><span>Discount</span><b style="color:var(--green)">− ${money(mrpTotal()-sub())}</b></div>
-<div class="rowline"><span>GST (${GST_RATE*100}%)</span><b>+ ${money(gst())}</b></div>
-<div class="rowline"><span>Handling fee</span><b>+ ${money(HANDLING)}</b></div>
-<div class="rowline"><span>Shipping</span><b>${ship()?money(ship()):"Free"}</b></div>
+<div class="rowline"><span>Delivery</span><b>Free</b></div>
 <div class="tot"><span>Amount payable</span><span>${money(grand())}</span></div>
-<div style="font-size:10.5px;color:#888;margin-top:8px">Prices include GST. <a class="link" href="#" onclick="legal('taxes');return false">Taxes &amp; fees</a></div></div>
+<div style="font-size:10.5px;color:#888;margin-top:8px">No GST, shipping or handling charges. <a class="link" href="#" onclick="legal('taxes');return false">Taxes &amp; fees</a></div></div>
 <button class="btnblock" onclick="placeOrder()" ${busy?"disabled":""}>${busy?"OPENING CASHFREE…":"PAY "+money(grand())+" SECURELY"}</button>
 <div class="sect" style="margin:8px 0 12px"><p>By paying you accept the <a class="link" href="#" onclick="legal('tnc');return false">terms of sale</a>, <a class="link" href="#" onclick="legal('shipping');return false">shipping</a> and <a class="link" href="#" onclick="legal('returns');return false">returns</a> policies.</p></div></main>`}
 function snapshot(oid,total,a){return {oid,total,a,date:new Date().toLocaleString("en-IN"),items:Object.entries(cart).map(([id,n])=>({p:PRODUCTS.find(x=>x.id==id),n}))}}
@@ -299,38 +296,38 @@ async function placeOrder(){
   if(!/^\d{10}$/.test(a.phone))return toast("Enter a valid 10 digit mobile");
   if(!/^\d{6}$/.test(a.pin))return toast("Enter a valid 6 digit pincode");
   if(!/^\S+@\S+\.\S+$/.test(a.email))return toast("Enter a valid email for the receipt");
-  addr=a;localStorage.setItem("ox4_addr",JSON.stringify(a));
+  addr=a;localStorage.setItem("ox5_addr",JSON.stringify(a));
   const total=grand();
   busy=true;render();
   try{
     const res=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:total,customer:{name:a.name,phone:a.phone,email:a.email}})});
     if(!res.ok)throw new Error(await res.text());
     const d=await res.json();
-    localStorage.setItem("ox4_order",JSON.stringify(snapshot(d.order_id,total,a)));
+    localStorage.setItem("ox5_order",JSON.stringify(snapshot(d.order_id,total,a)));
     cart={};save();
     if(window.Cashfree){
       const cf=Cashfree({mode:d.env||"sandbox"});
       await cf.checkout({paymentSessionId:d.payment_session_id,redirectTarget:"_self"});
     }else{ location.href="/?order_id="+d.order_id }
   }catch(e){
-    localStorage.setItem("ox4_order",JSON.stringify(snapshot("FK"+Date.now(),total,a)));
+    localStorage.setItem("ox5_order",JSON.stringify(snapshot("FK"+Date.now(),total,a)));
     cart={};save();busy=false;toast("Demo mode — payment simulated");go("success");
   }
 }
-function successPage(){const o=JSON.parse(localStorage.getItem("ox4_order")||"null");if(!o)return home();
+function successPage(){const o=JSON.parse(localStorage.getItem("ox5_order")||"null");if(!o)return home();
 return `<main><div class="confirm"><div class="tick">✓</div><h2>Payment successful</h2>
 <p>Order ID <b>${o.oid}</b></p><p>${o.items.reduce((a,i)=>a+i.n,0)} item(s) · ${money(o.total)}</p>
 <p style="font-size:11px;color:#888">Paid securely via Cashfree · ${o.date}</p></div>
 <div class="track"><div class="s done"><div class="b"></div>Paid</div><div class="s"><div class="b"></div>Packed</div><div class="s"><div class="b"></div>Shipped</div><div class="s"><div class="b"></div>Delivered</div></div>
 <div class="sect"><h3>Delivering to</h3><p>${o.a.name}, ${o.a.line}, ${o.a.city}, ${o.a.state} — ${o.a.pin}<br>Slot: ${o.a.slot}<br>Expected: Tomorrow, 7 PM</p></div>
-<div class="sect"><h3>Order summary</h3>${o.items.map(i=>`<div class="rowline"><span>${i.p.t.slice(0,40)}… × ${i.n}</span><b>${money(i.p.p*i.n)}</b></div>`).join("")}<div class="rowline"><span>GST, handling, shipping</span><b>${money(o.total-sub())}</b></div></div>
-<div class="sect"><h3>Next steps</h3><p>GST invoice and payment receipt are emailed to ${o.a.email}. Tracking link arrives by SMS. Free replacement within 7 days — <a class="link" href="#" onclick="legal('returns');return false">returns policy</a>.</p></div>
+<div class="sect"><h3>Order summary</h3>${o.items.map(i=>`<div class="rowline"><span>${i.p.t.slice(0,40)}… × ${i.n}</span><b>${money(i.p.p*i.n)}</b></div>`).join("")}<div class="rowline"><span>Extra charges</span><b>None</b></div></div>
+<div class="sect"><h3>Next steps</h3><p>Payment receipt is emailed to ${o.a.email}. Tracking link arrives by SMS. Free replacement within 7 days — <a class="link" href="#" onclick="legal('returns');return false">returns policy</a>.</p></div>
 <button class="btnblock" onclick="go('home')">CONTINUE SHOPPING</button></main>`}
 const LEGAL={
 delivery:{t:"Delivery terms",b:["Standard delivery completes in two working days across serviceable pincodes; express slots deliver next day.","Orders placed before 6 PM are dispatched the same working day. Sundays and national holidays are not counted.","Three delivery attempts are made. After the third failed attempt the parcel returns to origin and a refund is initiated.","Large appliances are delivered to the ground floor door only. Installation is booked separately by the brand.","Deliveries to hostel, office or gated-society addresses are handed to the reception unless you specify otherwise."]},
-shipping:{t:"Shipping policy",b:["Shipping is free on orders of ₹500 and above. Below that a flat ₹49 shipping fee applies.","A ₹19 handling fee applies to every order regardless of value.","Every order is prepaid through Cashfree; nothing is collected at the door.","Dispatch happens from the nearest fulfilment centre to your pincode. Split shipments may arrive separately.","Parcels are insured in transit. Report damage within 24 hours with photos."]},
+shipping:{t:"Shipping policy",b:["Delivery is free on every order, at every value. No minimum order needed.","There is no handling fee and no packaging charge.","Every order is prepaid through Cashfree; nothing is collected at the door.","Dispatch happens from the nearest fulfilment centre to your pincode. Split shipments may arrive separately.","Parcels are insured in transit. Report damage within 24 hours with photos."]},
 returns:{t:"Returns & replacement",b:["7 day replacement window from delivery for damaged, defective or wrong items.","Item must be unused with original tags, box, manuals and freebies.","Electronics are verified by an engineer before pickup approval.","Non-returnable: innerwear, opened personal care packs, gift cards and customised items.","Refunds return to the original payment method in 3-5 working days after quality check."]},
-taxes:{t:"Taxes & fees",b:["All listed prices are exclusive of GST. GST is computed at checkout.","GST is applied at 18% on this catalogue (HSN 8509 / 7323 / 8516 as applicable).","Handling fee ₹19 per order is taxable at 18%.","Shipping fee ₹49 is taxable at 18% where applicable.","A GST invoice with your GSTIN is issued on request at checkout."]},
+taxes:{t:"Taxes & fees",b:["The price you see is the price you pay. No GST is added at checkout.","No shipping fee and no handling fee are charged on any order.","No convenience fee is charged for UPI, card, net banking or wallet payments.","If a GST invoice is needed for business use, request one from the Orders page.","The only amount ever charged is the discounted item total shown in your cart."]},
 tnc:{t:"Terms & conditions",b:["Prices and countdown timers are illustrative and may change without notice.","Bank offers require an eligible card and are capped per the offer terms.","Payment is processed by Cashfree Payments; OfferX never stores card details.","One account per user; bulk or reseller orders may be cancelled.","Disputes are subject to the jurisdiction of Bengaluru courts."]}
 };
 function legal(k){const d=LEGAL[k];sheet.innerHTML=`<div class="inner"><button class="cls" onclick="closeSheet()">✕</button><h3>${d.t}</h3>${d.b.map(x=>`<p style="margin-bottom:8px;font-size:11.5px;color:#555;line-height:1.6">• ${x}</p>`).join("")}<button class="ok" onclick="closeSheet()">Got it</button></div>`;sheet.classList.add("on")}
@@ -346,7 +343,7 @@ let dl=Date.now()+2*3600*1000;
 setInterval(()=>{const e=document.getElementById("timer");if(!e)return;let s=Math.max(0,Math.floor((dl-Date.now())/1000));if(!s)dl=Date.now()+2*3600*1000;
 e.textContent=Math.floor(s/3600)+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000);
 const qp=new URLSearchParams(location.search);
-if(qp.get("order_id")&&localStorage.getItem("ox4_order"))view="success";
+if(qp.get("order_id")&&localStorage.getItem("ox5_order"))view="success";
 render();
 </script>
 </body>
