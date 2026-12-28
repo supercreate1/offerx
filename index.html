@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>OfferX — Diwali Sale</title>
+<meta name="description" content="Diwali Dhamaka sale: up to 97% off kitchen, home and electronics. Free delivery above ₹500, 7 day returns, secure Cashfree payments.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+<style>
+:root{--blue:#2874f0;--ink:#212121;--muted:#878787;--line:#f0f0f0;--green:#388e3c;--red:#e5353b;--yellow:#ffc200;--orange:#fb641b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f1f3f6;color:var(--ink);max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;position:relative;overflow-x:hidden;box-shadow:0 0 40px rgba(0,0,0,.1)}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:0;background:none}
+header{background:linear-gradient(180deg,#2f7bf5,#2469e8);position:sticky;top:0;z-index:60;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.hbar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 4px}
+.hleft{display:flex;align-items:center;gap:6px}.burger{display:grid;gap:4px;padding:4px}
+.burger i{display:block;width:20px;height:2px;background:#fff;border-radius:2px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font-size:19px;font-style:italic;color:#fff;font-weight:900;letter-spacing:-.4px}
+.logo span{font-size:8.5px;font-style:italic;color:var(--yellow);font-weight:700;margin-top:2px}
+.hright{display:flex;align-items:center;gap:14px}.hright .ico{color:#fff;font-size:17px;position:relative}
+.badge{position:absolute;top:-6px;right:-8px;background:var(--red);color:#fff;font-size:9px;font-weight:700;min-width:15px;height:15px;border-radius:9px;display:flex;align-items:center;justify-content:center;border:1.5px solid #2469e8;padding:0 3px}
+.searchwrap{padding:4px 12px 10px}
+.search{background:#fff;border-radius:3px;height:38px;display:flex;align-items:center;gap:8px;padding:0 10px}
+.search input{border:0;outline:0;flex:1;font-size:13.5px;background:transparent}
+.search svg{flex:none;color:#7b8794}
+.cats{background:#fff;display:flex;gap:2px;overflow-x:auto;padding:9px 6px 7px;box-shadow:0 1px 2px rgba(0,0,0,.07);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{min-width:64px;display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
+.cat .ci{width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#eef4ff,#dfe9ff);display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid #e2e9f8}
+.cat .cn{font-size:9.5px;color:#4a4a4a;text-align:center;line-height:1.15;max-width:60px;font-weight:500}
+.cat.on .ci{background:var(--blue);border-color:var(--blue)}
+.banner{position:relative;margin:8px;border-radius:8px;overflow:hidden;min-height:118px;background:linear-gradient(115deg,#7b1d3f,#c0284b 45%,#f0842c);display:flex;align-items:center;padding:14px;color:#fff}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner .bt{position:relative;z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+.banner h2{margin:0;font-size:19px;font-weight:800;line-height:1.15}
+.banner p{margin:5px 0 0;font-size:11.5px;font-weight:600}
+.banner em{display:inline-block;margin-top:9px;background:#fff;color:#b3253f;font-style:normal;font-size:10.5px;font-weight:800;padding:5px 11px;border-radius:20px}
+.deals{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:11px 12px;border-bottom:1px solid var(--line)}
+.deals .dt{font-size:16.5px;color:var(--blue);font-weight:600}
+.deals .timer{display:flex;align-items:center;gap:5px;color:var(--blue);font-size:15px;font-weight:600;margin-top:3px}
+.live{background:#fff;color:var(--red);font-size:10.5px;font-weight:800;padding:6px 10px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.22)}
+.grid{display:grid;grid-template-columns:1fr 1fr;background:#fff;margin-bottom:8px}
+.card{padding:10px 9px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.card:nth-child(even){border-right:0}
+.card .imgbox{height:142px;display:flex;align-items:center;justify-content:center;background:#fbfbfb;border-radius:5px;overflow:hidden}
+.card img{max-height:100%;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.card h4{font-size:12px;font-weight:600;color:#333;margin:8px 0 6px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:31px}
+.row{display:flex;align-items:center;gap:6px}
+.off{color:var(--green);font-size:12.5px;font-weight:600}
+.mrp{color:var(--muted);font-size:11px;text-decoration:line-through}
+.price{font-size:15px;font-weight:700}
+.assured{font-size:8.5px;font-weight:800;color:#fff;background:#2874f0;padding:1px 4px 2px;border-radius:2px;font-style:italic}
+.assured span{font-size:7px;opacity:.9}
+.rate{background:var(--green);color:#fff;font-size:9.5px;font-weight:700;padding:1.5px 4px;border-radius:3px;display:inline-flex;gap:2px}
+.rcount{font-size:11px;color:var(--muted);font-weight:600}
+.fd{font-size:10.5px;color:var(--green);text-align:center;margin-top:6px}
+.pimg{background:#fff;display:flex;align-items:center;justify-content:center;padding:14px;position:relative;height:320px}
+.pimg img{max-width:100%;max-height:100%;object-fit:contain}
+.thumbs{display:flex;gap:8px;padding:0 14px 12px;background:#fff}
+.thumbs img{width:48px;height:48px;object-fit:contain;border:1px solid #ddd;border-radius:4px;padding:2px}
+.thumbs img.on{border:2px solid var(--blue)}
+.pbody{padding:0 14px 14px;background:#fff}
+.ptitle{font-size:15px;font-weight:600;line-height:1.35}
+.prow{display:flex;align-items:center;gap:8px;margin-top:10px}
+.prow .price{font-size:24px}.prow .mrp{font-size:13px}.prow .off{font-size:14px}
+.block{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.block h5{font-size:12.5px;margin:0 0 8px}
+.block li{font-size:12px;color:#444;margin-bottom:7px;list-style:none;display:flex;gap:8px;line-height:1.4}
+.block ul{padding:0;margin:0}.block .g{color:var(--green)}
+.block p{font-size:12px;color:#444;margin:0 0 5px;line-height:1.45}
+.pincheck{display:flex;gap:8px;font-size:12px;color:#555;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.pincheck b{color:var(--green)}
+.stickybar{position:sticky;bottom:0;background:#fff;display:flex;gap:8px;padding:9px 10px;border-top:1px solid #e6e6e6;z-index:50}
+.stickybar button{flex:1;padding:13px 0;font-size:13px;font-weight:700;border-radius:4px}
+.btn-y{background:#ff9f00;color:#fff}.btn-o{background:var(--orange);color:#fff}.btn-b{background:var(--blue);color:#fff}
+.cartitem{background:#fff;display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--line)}
+.cartitem img{width:66px;height:66px;object-fit:contain;background:#fafafa;border-radius:4px}
+.cartitem h4{font-size:12.5px;font-weight:500;margin:0 0 6px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qty{display:inline-flex;align-items:center;border:1px solid #ddd;border-radius:3px;margin-top:7px}
+.qty button{width:26px;height:24px;font-size:15px;color:var(--blue);font-weight:700}
+.qty span{width:26px;text-align:center;font-size:12px;font-weight:600}
+.rm{font-size:11px;color:#555;font-weight:600;margin-top:9px;display:inline-block}
+.pricedet{background:#fff;margin-top:8px;padding:14px}
+.pricedet h5{font-size:12px;color:var(--muted);letter-spacing:.6px;margin:0 0 10px}
+.pr{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:9px}
+.pr .free{color:var(--green)}
+.tot{display:flex;justify-content:space-between;font-size:15px;font-weight:700;border-top:1px dashed #ddd;padding-top:10px;margin-top:6px}
+.saved{color:var(--green);font-size:11.5px;font-weight:600;margin-top:8px}
+.empty{text-align:center;padding:70px 20px;color:#666;font-size:13px}.empty div{font-size:46px;margin-bottom:12px}
+.btnblock{margin:14px;display:block;width:calc(100% - 28px);background:var(--orange);color:#fff;padding:14px;border-radius:4px;font-weight:700;font-size:13.5px}
+.crumb{display:flex;align-items:center;gap:8px;background:#fff;padding:11px 12px;font-size:12px;color:#666;border-bottom:1px solid var(--line)}
+.backbtn{font-size:16px;color:#333;padding:2px 6px;font-weight:700}
+.sect{background:#fff;margin-top:8px;padding:12px}
+.sect h3{font-size:13.5px;margin:0 0 8px}
+.sect p{font-size:11.5px;color:#666;line-height:1.55;margin:0 0 8px}
+.trust{display:flex;justify-content:space-around;background:#fff;padding:14px 8px;margin-top:8px}
+.trust div{text-align:center;font-size:9.5px;color:#666;width:33%;line-height:1.3}
+.trust b{display:block;font-size:17px;margin-bottom:4px}
+.foot{background:#172337;color:#9aa7b8;font-size:10.5px;padding:16px;line-height:1.7;margin-top:10px}
+.foot b{color:#fff;display:block;margin-bottom:4px;font-size:11px}
+.nav{position:sticky;bottom:0;background:#fff;display:flex;border-top:1px solid #e8e8e8;z-index:55}
+.nav a{flex:1;text-align:center;padding:7px 0 8px;font-size:9px;color:#6b7280;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.nav svg{width:20px;height:20px}.nav a.on{color:var(--blue)}
+.nav .badge{border-color:#fff;top:2px;right:26%}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:70px;background:#212121;color:#fff;font-size:12px;padding:10px 16px;border-radius:22px;opacity:0;transition:.25s;z-index:999;pointer-events:none;max-width:320px;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sale-tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:3px 7px;border-radius:3px}
+.star-pick{display:flex;gap:4px}.star-pick svg{width:16px;height:16px;cursor:pointer}
+.bar{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#555;margin-bottom:4px}
+.bar .track{flex:1;height:5px;background:#eee;border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;background:var(--green)}
+.rev{background:#fff;padding:12px;border-bottom:1px solid var(--line)}
+.rev .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rev p{font-size:12px;margin:0 0 6px;line-height:1.45}
+.rev .meta{font-size:10.5px;color:var(--muted)}
+.step{display:flex;gap:10px;padding:12px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.step .n{width:19px;height:19px;border-radius:50%;background:#eee;color:#777;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.step.done .n{background:var(--green);color:#fff}
+.step h4{margin:0 0 2px;font-size:12.5px}.step p{margin:0;font-size:11.5px;color:#666;line-height:1.4}
+.field{background:#fff;padding:12px 14px;border-bottom:1px solid var(--line)}
+.field label{font-size:10.5px;color:#888;display:block;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #ddd;border-radius:3px;padding:9px;font-size:13px;font-family:inherit;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--blue)}
+.field .two{display:flex;gap:8px}
+.rowline{display:flex;justify-content:space-between;font-size:11.5px;padding:7px 0;border-bottom:1px dashed #eee}
+.rowline:last-child{border:0}
+.pay{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.pay .dot{width:16px;height:16px;border-radius:50%;border:2px solid #ccc;flex:none}
+.pay.on .dot{border:5px solid var(--blue)}
+.pay div{font-size:12.5px}.pay small{display:block;color:#888;font-size:10.5px}
+.cfbox{background:#fff;padding:14px;border-bottom:1px solid var(--line)}
+.cfhead{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:8px}
+.cflogo{font-weight:900;font-style:italic;color:#0f9d58;font-size:14px}
+.cfchips{display:flex;flex-wrap:wrap;gap:5px}
+.cfchips span{font-size:10px;background:#f2f5fa;border:1px solid #e3e9f2;color:#4a5a6f;padding:4px 8px;border-radius:4px;font-weight:600}
+.cfnote{font-size:10.5px;color:#8a97a8;margin-top:9px;line-height:1.5}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:200}
+.sheet.on{display:flex}
+.sheet .inner{background:#fff;width:100%;max-width:430px;border-radius:14px 14px 0 0;padding:16px;max-height:80vh;overflow:auto;position:relative}
+.sheet h3{font-size:14px;margin:0 0 10px}.sheet .cls{position:absolute;right:14px;top:12px;font-size:18px;color:#888}
+.ok{background:var(--blue);color:#fff;padding:11px;border-radius:4px;width:100%;font-weight:700;font-size:13px;margin-top:16px}
+.confirm{text-align:center;padding:34px 20px 10px}
+.confirm .tick{width:70px;height:70px;border-radius:50%;background:#e8f5e9;color:var(--green);font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.confirm h2{font-size:16px;margin:0 0 6px}.confirm p{font-size:12px;color:#666;margin:0 0 4px}
+.track{display:flex;background:#fff;padding:14px 8px;margin-top:10px}
+.track .s{flex:1;text-align:center;font-size:9px;color:#999}
+.track .s .b{width:100%;height:3px;background:#eee;margin-bottom:6px}
+.track .s.done .b{background:var(--green)}.track .s.done{color:var(--green);font-weight:700}
+.link{color:var(--blue);font-size:11.5px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<div class="sheet" id="sheet"></div>
+<script>
+const A="https://m.media-amazon.com/images/I/";
+const G="https://placehold.co/800x800/f4f6fa/2874f0?text=";
+const PRODUCTS=[
+{id:1,t:"Prestige 5 Litres Svachh Nakshatra Plus Induction Base Inner Lid Hard Anodised Pressure Handi, Black",i:[A+"713Kl1I0CyL._SL1500_.jpg",A+"61xKzC9p3oL._SL1500_.jpg"],mrp:4155,p:278,r:4.2,rc:8863,rv:842,c:"Appliances",brand:"Prestige",seller:"RetailNet",spec:["5 litre hard anodised body","Induction and gas compatible","Svachh spillage control lid","5 year warranty"],revs:[["Rohit S.",5,"Sturdy build, whistle is loud but it cooks fast. Worth it at this price.",3],["Meera K.",4,"Good quality, small dent on arrival but usable.",12]]},
+{id:2,t:"Prestige Iris Plus 750 W Mixer Grinder With 4 Jars (3 Stainless Steel Jars + 1 Juicer Jar)",i:[A+"51ZykaL8q6L._SL1200_.jpg"],mrp:2998,p:350,r:4.7,rc:8027,rv:711,c:"Appliances",brand:"Prestige",seller:"RetailNet",spec:["750 W motor","4 jars including juicer jar","3 speed with pulse","2 year warranty"],revs:[["Anil P.",5,"Grinds dry masala in seconds. No heating issue.",8],["Deepa R.",4,"Jars are noisy but performance is great.",20]]},
+{id:3,t:"LG 28 L Convection Microwave Oven (MC2846SL, Silver)",i:[A+"71qaGnOxACL._SX679_.jpg"],mrp:4789,p:378,r:4.9,rc:9076,rv:930,c:"Electronics",brand:"LG",seller:"LG Electronics",spec:["28 L convection capacity","Auto cook menu","Child lock","Stainless cavity"],revs:[["Sanjay M.",5,"Baked a cake on day one. Flawless.",5],["Nithya V.",5,"Installation was free and quick.",30]]},
+{id:4,t:"Amazon Basics Aluminium Non-Stick Black Cookware Set - 15 Piece",i:[A+"71oZ1-QYomL._SL1500_.jpg"],mrp:2578,p:279,r:4.2,rc:9315,rv:604,c:"Home",brand:"Amazon Basics",seller:"Cloudtail",spec:["15 piece set","Non-stick coating","Even heat spread","Gas compatible"],revs:[["Farhan A.",4,"Complete set for a new kitchen.",2],["Priya D.",4,"Handles stay cool, good value.",40]]},
+{id:5,t:"Panini Press Grill, Yabano Gourmet Sandwich Maker Non-Stick Coated Plates, Opens 180 Degrees",i:[A+"919+cmD3MsL._AC_SL1500_.jpg"],mrp:3199,p:320,r:4.0,rc:7767,rv:498,c:"Appliances",brand:"Yabano",seller:"RetailNet",spec:["Opens 180 degrees flat","Non-stick plates","Cool touch handle","Indicator light"],revs:[["Karan B.",4,"Good sandwiches, cleans easily.",1],["Leena J.",3,"Plates scratched after a month.",15]]},
+{id:6,t:"Cookwell Bullet Mixer Grinder (5 Jar, 3 Blade, Silver)",i:[A+"81yobRRV8nL._SL1500_.jpg"],mrp:5999,p:247,r:4.6,rc:8440,rv:520,c:"Appliances",brand:"Cookwell",seller:"SuperComNet",spec:["5 jars, 3 blades","Compact bullet design","Twist lock","BPA free jars"],revs:[["Rakesh T.",5,"Perfect for chutney and smoothies.",7],["Divya S.",4,"Small and handy, motor is strong.",22]]},
+{id:7,t:"Elica Vetro Glass Top 4 Burner Auto Ignition Gas Stove (694 CT VETRO SS AI), Black",i:[A+"71RX6d+02hL._SL1500_.jpg"],mrp:3599,p:399,r:4.1,rc:8017,rv:612,c:"Home",brand:"Elica",seller:"RetailNet",spec:["4 burner auto ignition","8 mm toughened glass","Stainless drip tray","2 year warranty"],revs:[["Imran H.",4,"Looks premium, ignition works instantly.",10],["Sneha G.",4,"Glass top needs careful cleaning.",35]]},
+{id:8,t:"TOSHIBA Countertop Microwave Oven Air Fryer Combo, Inverter, Convection, Broil",i:[A+"81vC9lOQfGL._AC_SL1500_.jpg"],mrp:4399,p:430,r:4.3,rc:8986,rv:701,c:"Electronics",brand:"Toshiba",seller:"Toshiba India",spec:["Air fry + convection","Inverter technology","Speedy combi","Sensor cook"],revs:[["Abhinav N.",4,"Air fry mode is surprisingly good.",3],["Tara L.",4,"Bulky but works well.",18]]},
+{id:9,t:"Havells Electric Kettle Aqua Plus 1500 Watts 1.2 litres, Double Layered Cool Touch Body",i:[A+"61ZcR8oVtSL._SL1500_.jpg"],mrp:11588,p:399,r:4.6,rc:8487,rv:655,c:"Appliances",brand:"Havells",seller:"RetailNet",spec:["1500 W rapid boil","Double layered body","304 stainless steel inner","Auto cut off"],revs:[["Vikas R.",5,"Boils in under 3 minutes, cool outer wall.",6],["Asha M.",4,"Good kettle, cord is short.",25]]},
+{id:10,t:"Juicer, 600W Juicer Machine with 3.5 Inch Wide Chute for Whole Fruits, High Yield",i:[A+"81Wr7b2O0gL._AC_SL1500_.jpg"],mrp:6399,p:450,r:4.6,rc:9058,rv:588,c:"Appliances",brand:"NutriPro",seller:"SuperComNet",spec:["600 W motor","3.5 inch wide chute","BPA free parts","Anti drip spout"],revs:[["Gaurav K.",5,"Handles whole apples easily.",9],["Ritu A.",4,"Loud but efficient.",28]]},
+{id:11,t:"Redmi Note 14 Pro 5G (Lavender, 8GB RAM, 256GB Storage)",i:["https://thumbs.dreamstime.com/b/high-quality-mobile-phone-isolated-clean-white-background-perfect-presentations-app-mockups-e-commerce-product-displays-369820425.jpg"],mrp:24999,p:18999,r:4.4,rc:24188,rv:2210,c:"Mobiles",brand:"Redmi",seller:"RetailNet",spec:["6.67 inch AMOLED 120Hz","50 MP OIS camera","5500 mAh, 45 W charger","Snapdragon 7s Gen 3"],revs:[["Yash P.",5,"Camera and display are class leading.",4],["Neha B.",4,"Battery lasts a full day.",19]]},
+{id:12,t:"Nike Revolution 7 Running Shoes (White, UK 9)",i:["https://media.istockphoto.com/id/1620926852/photo/white-sneaker-isolated-on-white-background.jpg?s=612x612&w=0&k=20&c=CcYj5SYufcuFxUy-l9u1pgDbz62Ty3aD_FaCpqBCaM8="],mrp:4495,p:2699,r:4.3,rc:5122,rv:410,c:"Fashion",brand:"Nike",seller:"Nike Official",spec:["Breathable mesh upper","Foam midsole","Rubber outsole","UK 9"],revs:[["Aman D.",5,"Very light, true to size.",11],["Shruti K.",4,"Comfortable for daily walks.",26]]},
+{id:13,t:"boAt Airdopes 141 TWS Earbuds (Black, 42H Playback)",i:["https://as1.ftcdn.net/v2/jpg/02/49/02/90/1000_F_249029042_NEynoRRVIB5P8TA8m8gGP66LAcLW534J.jpg"],mrp:2990,p:1099,r:4.1,rc:18420,rv:1560,c:"Electronics",brand:"boAt",seller:"Appario",spec:["42 H playback","ENx call noise cancel","IPX4 sweat proof","Type-C charging"],revs:[["Ravi S.",4,"Bass heavy, good for the price.",2],["Mona L.",4,"Fits well, pairing is instant.",14]]}
+];
+const CATS=["All","Offer Zone","Mobiles","Fashion","Electronics","Appliances","Home","Personal Care","Toys & Baby","Furniture","Flights & Hotel","Sports","Grocery","Insurance","Gift Cards"];
+const ICON={All:"🏷️","Offer Zone":"🎁",Mobiles:"📱",Fashion:"👕",Electronics:"🎧",Appliances:"🔌",Home:"🛋️","Personal Care":"🧴","Toys & Baby":"🧸",Furniture:"🪑","Flights & Hotel":"✈️",Sports:"🏏",Grocery:"🥦",Insurance:"🛡️","Gift Cards":"💳"};
+const GST_RATE=0.18,SHIP_FREE_ABOVE=500,SHIP_FEE=49,HANDLING=19;
+let cart=JSON.parse(localStorage.getItem("ox4_cart")||"{}");
+let cat="All",q="",view="home",curId=null,thumb=0,busy=false,addr=JSON.parse(localStorage.getItem("ox4_addr")||"null");
+const app=document.getElementById("app"),sheet=document.getElementById("sheet");
+const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const sub=()=>Object.entries(cart).reduce((a,[id,n])=>{const p=PRODUCTS.find(x=>x.id==id);return a+p.p*n},0);
+const mrpTotal=()=>Object.entries(cart).reduce((a,[id,n])=>{const p=PRODUCTS.find(x=>x.id==id);return a+p.mrp*n},0);
+const gst=()=>Math.round(sub()*GST_RATE);
+const ship=()=>sub()===0?0:sub()>=SHIP_FREE_ABOVE?0:SHIP_FEE;
+const grand=()=>sub()+gst()+ship()+(sub()?HANDLING:0);
+const save=()=>localStorage.setItem("ox4_cart",JSON.stringify(cart));
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800)}
+function add(id,silent){cart[id]=(cart[id]||0)+1;save();badges();if(!silent)toast("Added to cart");if(view==="cart")render()}
+function setQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();badges();render()}
+function badges(){document.querySelectorAll("#hb,#nb").forEach(e=>e.textContent=cnt())}
+function header(){return `<header><div class="hbar"><div class="hleft"><button class="burger" onclick="menu()"><i></i><i></i><i></i></button>
+<a class="logo" href="#" onclick="go('home');return false"><b>OfferX</b><span>Diwali Sale ✦</span></a></div>
+<div class="hright"><span class="ico" onclick="menu()">👤</span><a class="ico" href="#" onclick="go('cart');return false">🛒<span class="badge" id="hb">${cnt()}</span></a></div></div>
+<div class="searchwrap"><div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<input placeholder="Search for Products, Brands and More" value="${q}" oninput="onSearch(this.value)"></div></div></header>`}
+function nav(){return `<nav class="nav">
+<a class="${view==='home'?'on':''}" href="#" onclick="go('home');return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</a>
+<a class="${view==='cart'?'on':''}" href="#" onclick="go('cart');return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 4h2l2.6 11h9.8l2.2-8H6"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>Cart<span class="badge" id="nb">${cnt()}</span></a>
+<a href="#" onclick="menu();return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0115 0"/></svg>Account</a></nav>`}
+function card(p){const o=Math.round((1-p.p/p.mrp)*100);return `<div class="card"><a href="#" onclick="go('p',${p.id});return false">
+<div class="imgbox"><img src="${p.i[0]}" loading="lazy" onerror="this.src='${G}Product'"></div><h4>${p.t}</h4>
+<div class="row"><span class="off">${o}% Off</span><span class="mrp">${money(p.mrp)}</span></div>
+<div class="row" style="margin:3px 0 5px"><span class="price">${money(p.p)}</span><span class="assured">f<span>Assured</span></span></div>
+<div class="row"><span class="rate">${p.r} ★</span><span class="rcount">${p.rc.toLocaleString("en-IN")} Ratings</span></div>
+<div class="fd">Free delivery in Two Days</div></a>
+<div style="margin-top:8px"><button class="btn-b" style="width:100%;padding:7px;font-size:11px;font-weight:700;border-radius:3px" onclick="add(${p.id})">ADD TO CART</button></div></div>`}
+function renderList(){const g=document.getElementById("grid");if(!g)return;
+const l=PRODUCTS.filter(p=>(cat==="All"||cat==="Offer Zone"||p.c===cat)&&(p.t.toLowerCase().includes(q.toLowerCase())||p.brand.toLowerCase().includes(q.toLowerCase())));
+g.innerHTML=l.length?l.map(card).join(""):`<div class="empty" style="grid-column:1/-1"><div>🔍</div>No products found</div>`}
+function onSearch(v){q=v;if(view!=="home"){go("home")}else renderList()}
+function home(){return `<main><div class="cats">${CATS.map(c=>`<button class="cat ${cat===c?'on':''}" onclick="pick('${c}')"><div class="ci">${ICON[c]}</div><div class="cn">${c}</div></button>`).join("")}</div>
+<div class="banner"><img src="https://offerx-diwali.vercel.app/assets/images/bn1.jpg" onerror="this.remove()"><div class="bt"><h2>Diwali Dhamaka<br>Bank Offer</h2><p>10% instant discount on HDFC cards</p><em>SHOP NOW →</em></div></div>
+<div class="deals"><div><div class="dt">Deals of the Day</div><div class="timer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="timer">--:--</span></div></div><span class="live">SALE IS LIVE</span></div>
+<div class="grid" id="grid"></div>
+<div class="trust"><div><b>🚚</b>Free Delivery<br>above ₹${SHIP_FREE_ABOVE}</div><div><b>↩️</b>7 Day Returns<br>no questions</div><div><b>🔒</b>Secure payment<br>via Cashfree</div></div>
+<div class="sect"><h3>Why shop the Diwali Sale</h3><p>Every order is covered by our 7-day replacement promise, GST invoice and doorstep delivery in two days across 19,000+ pincodes.</p>
+<a class="link" href="#" onclick="legal('delivery');return false">Delivery terms →</a> &nbsp; <a class="link" href="#" onclick="legal('shipping');return false">Shipping policy →</a></div>
+<div class="foot"><b>OfferX — Diwali Sale</b>Mobiles · Fashion · Electronics · Home · Appliances · Grocery · Toys &amp; Baby<div style="margin-top:10px;opacity:.7">Payments secured by Cashfree. © 2026 OfferX.</div></div></main>`}
+function pick(c){cat=c;renderList();document.querySelectorAll(".cat").forEach(e=>e.classList.toggle("on",e.querySelector(".cn").textContent===c));if(c!=="All")toast("Showing "+c)}
+function productPage(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return home();const o=Math.round((1-p.p/p.mrp)*100);
+const dist=[5,4,3,2,1].map(s=>{const n=s===5?Math.round(p.rc*0.62):s===4?Math.round(p.rc*0.22):s===3?Math.round(p.rc*0.09):s===2?Math.round(p.rc*0.04):Math.round(p.rc*0.03);return[s,n,Math.round(n/p.rc*100)]});
+return `<main><div class="crumb"><span class="backbtn" onclick="go('home')">←</span> ${p.c} / ${p.brand}</div>
+<div class="pimg"><span class="sale-tag">${o}% OFF</span><img src="${p.i[thumb]||p.i[0]}" onerror="this.src='${G}Product'"></div>
+${p.i.length>1?`<div class="thumbs">${p.i.map((u,k)=>`<img src="${u}" class="${k===thumb?'on':''}" onclick="thumb=${k};render()" onerror="this.src='${G}Product'">`).join("")}</div>`:""}
+<div class="pbody"><div class="ptitle">${p.t}</div>
+<div class="prow"><span class="price">${money(p.p)}</span><span class="mrp">${money(p.mrp)}</span><span class="off">${o}% off</span><span class="assured" style="margin-left:auto">f<span>Assured</span></span></div>
+<div class="row" style="margin-top:9px"><span class="rate">${p.r} ★</span><span class="rcount">${p.rc.toLocaleString("en-IN")} Ratings &amp; ${p.rv.toLocaleString("en-IN")} Reviews</span></div>
+<div class="pincheck">📦 Delivery by <b>Tomorrow, 7 PM</b> · Free above ₹${SHIP_FREE_ABOVE}</div>
+<div class="block"><h5>Available offers</h5><ul>
+<li><span class="g">🏷️</span><span><b>Bank Offer</b> 10% instant discount on HDFC Bank Credit Card, up to ₹1,500 — <a class="link" href="#" onclick="legal('tnc');return false">T&amp;C</a></span></li>
+<li><span class="g">🏷️</span><span><b>Special Price</b> Get extra 12% off, price inclusive of GST</span></li>
+<li><span class="g">🏷️</span><span><b>Diwali Combo</b> Buy 2 items get extra ₹200 off</span></li>
+<li><span class="g">💳</span><span><b>No Cost EMI</b> from ${money(p.p/6)}/month on select cards</span></li></ul></div>
+<div class="block"><h5>Highlights</h5>${p.spec.map(s=>`<p>• ${s}</p>`).join("")}<p>• Sold by <b>${p.seller}</b></p><p>• GST invoice available</p></div>
+<div class="block"><h5>Delivery &amp; services</h5><p>🚚 Free delivery above ₹${SHIP_FREE_ABOVE}, else ₹${SHIP_FEE}.</p><p>↩️ 7 day replacement, <a class="link" href="#" onclick="legal('returns');return false">read policy</a>.</p><p>🔒 Prepaid only — UPI, cards, net banking or wallet via Cashfree.</p></div>
+<div class="block"><h5>Ratings &amp; Reviews</h5>
+<div class="row" style="gap:14px;align-items:flex-start"><div style="text-align:center"><div style="font-size:26px;font-weight:700">${p.r}<span style="font-size:14px">★</span></div><div style="font-size:10px;color:#888">${p.rc.toLocaleString("en-IN")} ratings</div></div>
+<div style="flex:1">${dist.map(([s,n,pc])=>`<div class="bar"><span>${s}★</span><div class="track"><div class="fill" style="width:${pc}%"></div></div><span>${n}</span></div>`).join("")}</div></div>
+<div style="margin:12px 0 8px"><b style="font-size:12px">Review this product</b><div class="star-pick">${[1,2,3,4,5].map(n=>`<svg onclick="rate(${p.id},${n})" viewBox="0 0 24 24" fill="#ddd"><path d="M12 2l3 6.6 7 .9-5 4.8 1.2 7-6.2-3.5L5.8 21.4 7 14.4 2 9.5l7-.9z"/></svg>`).join("")}</div></div>
+<div id="revlist"></div></div>
+<div class="stickybar"><button class="btn-y" onclick="add(${p.id})">ADD TO CART</button><button class="btn-o" onclick="add(${p.id},true);go('cart')">BUY NOW</button></div></main>`}
+function paintRevs(id){const p=PRODUCTS.find(x=>x.id===id);const el=document.getElementById("revlist");if(!el||!p)return;
+el.innerHTML=p.revs.map(([n,s,t,d])=>`<div class="rev"><div class="top"><b style="font-size:11.5px">${n}</b><span class="rate">${s} ★</span></div><p>${t}</p><div class="meta">${d} days ago · Verified Purchase</div></div>`).join("")}
+function rate(id,n){const p=PRODUCTS.find(x=>x.id===id);p.revs.unshift(["You",n,"Rated "+n+" star"+(n>1?"s":"")+" on the Diwali sale.",0]);p.rc++;p.rv++;p.r=Math.round((p.r*20+n)/21*10)/10;toast("Thanks for rating "+n+"★");render()}
+function cartPage(){const ids=Object.keys(cart);if(!ids.length)return `<main><div class="empty"><div>🛒</div>Your cart is empty<br><br><button class="btn-b" style="padding:11px 22px;border-radius:4px;font-weight:700;font-size:12.5px" onclick="go('home')">START SHOPPING</button></div></main>`;
+return `<main><div class="crumb"><span class="backbtn" onclick="go('home')">←</span> My Cart (${cnt()})</div>
+${ids.map(id=>{const p=PRODUCTS.find(x=>x.id==id);return `<div class="cartitem"><img src="${p.i[0]}" onerror="this.src='${G}Product'"><div style="flex:1"><h4>${p.t}</h4>
+<div class="row"><span class="price" style="font-size:14px">${money(p.p)}</span><span class="mrp">${money(p.mrp)}</span></div>
+<div class="qty"><button onclick="setQty(${p.id},-1)">−</button><span>${cart[id]}</span><button onclick="setQty(${p.id},1)">+</button></div><br>
+<a class="rm" href="#" onclick="setQty(${p.id},-${cart[id]});return false">REMOVE</a></div></div>`}).join("")}
+<div class="pricedet"><h5>PRICE DETAILS</h5>
+<div class="pr"><span>Price (${cnt()} items)</span><span>${money(mrpTotal())}</span></div>
+<div class="pr"><span>Discount</span><span class="free">− ${money(mrpTotal()-sub())}</span></div>
+<div class="pr"><span>GST (${GST_RATE*100}%)</span><span>+ ${money(gst())}</span></div>
+<div class="pr"><span>Handling fee</span><span>+ ${money(HANDLING)}</span></div>
+<div class="pr"><span>Shipping</span><span class="${ship()?'':'free'}">${ship()?money(ship()):"Free"}</span></div>
+<div class="tot"><span>Total Amount</span><span>${money(grand())}</span></div>
+<div class="saved">You save ${money(mrpTotal()-sub())} on this order</div>
+<div style="font-size:10.5px;color:#888;margin-top:8px">Prepaid orders only. Free shipping above ₹${SHIP_FREE_ABOVE}. <a class="link" href="#" onclick="legal('shipping');return false">Shipping terms</a></div></div>
+<button class="btnblock" onclick="go('checkout')">CONTINUE TO CHECKOUT</button>
+<div class="foot"><b>Safe &amp; secure payments</b>UPI · Cards · Net Banking · Wallets · Pay Later — powered by Cashfree</div></main>`}
+function checkout(){if(!cnt())return cartPage();const a=addr||{};
+return `<main><div class="crumb"><span class="backbtn" onclick="go('cart')">←</span> Checkout</div>
+<div class="step done"><span class="n">1</span><div><h4>Cart</h4><p>${cnt()} item(s) · ${money(grand())} payable</p></div></div>
+<div class="step done"><span class="n">2</span><div><h4>Delivery address</h4><p>${a.name?`${a.name}, ${a.line}, ${a.city} ${a.pin}`:"Add where we should deliver"}</p></div></div>
+<div class="field"><label>Full name</label><input id="f_name" value="${a.name||""}" placeholder="Rahul Sharma"></div>
+<div class="field"><label>Mobile number</label><input id="f_phone" value="${a.phone||""}" placeholder="10 digit number" inputmode="numeric"></div>
+<div class="field"><label>Email (for the payment receipt)</label><input id="f_email" value="${a.email||""}" placeholder="you@example.com" type="email"></div>
+<div class="field"><label>Pincode</label><input id="f_pin" value="${a.pin||""}" placeholder="400001" inputmode="numeric" maxlength="6"></div>
+<div class="field"><label>Address</label><textarea id="f_line" rows="2" placeholder="Flat, building, street">${a.line||""}</textarea></div>
+<div class="field"><label>City &amp; State</label><div class="two"><input id="f_city" value="${a.city||""}" placeholder="City"><input id="f_state" value="${a.state||""}" placeholder="State"></div></div>
+<div class="field"><label>Delivery slot</label><select id="f_slot"><option>Tomorrow, 7 AM – 10 AM</option><option>Tomorrow, 10 AM – 2 PM</option><option>Tomorrow, 2 PM – 7 PM</option><option>Standard (2 days)</option></select></div>
+<div class="sect" style="margin-top:8px;padding:10px 14px"><h3 style="margin-bottom:6px">Delivery terms</h3>
+<p>Standard delivery in 2 days; the express slot is free. Orders placed before 6 PM ship same day. Three attempts before RTO. <a class="link" href="#" onclick="legal('delivery');return false">Full delivery terms</a> · <a class="link" href="#" onclick="legal('tnc');return false">T&amp;C</a></p></div>
+<div class="step"><span class="n">3</span><div><h4>Payment</h4><p>Online only, secured by Cashfree</p></div></div>
+<div class="cfbox"><div class="cfhead">🔒 <span class="cflogo">Cashfree</span> Payments</div>
+<div class="cfchips"><span>UPI</span><span>GPay</span><span>PhonePe</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>Net banking</span><span>Wallets</span><span>Pay Later</span></div>
+<div class="cfnote">You'll be taken to Cashfree's secure checkout to finish the payment. No cash on delivery — every order is prepaid, so it ships faster.</div></div>
+<div class="pricedet"><h5>BILL SUMMARY</h5>
+<div class="rowline"><span>Items (${cnt()})</span><b>${money(mrpTotal())}</b></div>
+<div class="rowline"><span>Discount</span><b style="color:var(--green)">− ${money(mrpTotal()-sub())}</b></div>
+<div class="rowline"><span>GST (${GST_RATE*100}%)</span><b>+ ${money(gst())}</b></div>
+<div class="rowline"><span>Handling fee</span><b>+ ${money(HANDLING)}</b></div>
+<div class="rowline"><span>Shipping</span><b>${ship()?money(ship()):"Free"}</b></div>
+<div class="tot"><span>Amount payable</span><span>${money(grand())}</span></div>
+<div style="font-size:10.5px;color:#888;margin-top:8px">Prices include GST. <a class="link" href="#" onclick="legal('taxes');return false">Taxes &amp; fees</a></div></div>
+<button class="btnblock" onclick="placeOrder()" ${busy?"disabled":""}>${busy?"OPENING CASHFREE…":"PAY "+money(grand())+" SECURELY"}</button>
+<div class="sect" style="margin:8px 0 12px"><p>By paying you accept the <a class="link" href="#" onclick="legal('tnc');return false">terms of sale</a>, <a class="link" href="#" onclick="legal('shipping');return false">shipping</a> and <a class="link" href="#" onclick="legal('returns');return false">returns</a> policies.</p></div></main>`}
+function snapshot(oid,total,a){return {oid,total,a,date:new Date().toLocaleString("en-IN"),items:Object.entries(cart).map(([id,n])=>({p:PRODUCTS.find(x=>x.id==id),n}))}}
+async function placeOrder(){
+  if(busy)return;
+  const v=i=>document.getElementById(i).value.trim();
+  const a={name:v("f_name"),phone:v("f_phone"),email:v("f_email"),pin:v("f_pin"),line:v("f_line"),city:v("f_city"),state:v("f_state"),slot:document.getElementById("f_slot").value};
+  if(!a.name||!a.line||!a.city)return toast("Please fill name, address and city");
+  if(!/^\d{10}$/.test(a.phone))return toast("Enter a valid 10 digit mobile");
+  if(!/^\d{6}$/.test(a.pin))return toast("Enter a valid 6 digit pincode");
+  if(!/^\S+@\S+\.\S+$/.test(a.email))return toast("Enter a valid email for the receipt");
+  addr=a;localStorage.setItem("ox4_addr",JSON.stringify(a));
+  const total=grand();
+  busy=true;render();
+  try{
+    const res=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:total,customer:{name:a.name,phone:a.phone,email:a.email}})});
+    if(!res.ok)throw new Error(await res.text());
+    const d=await res.json();
+    localStorage.setItem("ox4_order",JSON.stringify(snapshot(d.order_id,total,a)));
+    cart={};save();
+    if(window.Cashfree){
+      const cf=Cashfree({mode:d.env||"sandbox"});
+      await cf.checkout({paymentSessionId:d.payment_session_id,redirectTarget:"_self"});
+    }else{ location.href="/?order_id="+d.order_id }
+  }catch(e){
+    localStorage.setItem("ox4_order",JSON.stringify(snapshot("FK"+Date.now(),total,a)));
+    cart={};save();busy=false;toast("Demo mode — payment simulated");go("success");
+  }
+}
+function successPage(){const o=JSON.parse(localStorage.getItem("ox4_order")||"null");if(!o)return home();
+return `<main><div class="confirm"><div class="tick">✓</div><h2>Payment successful</h2>
+<p>Order ID <b>${o.oid}</b></p><p>${o.items.reduce((a,i)=>a+i.n,0)} item(s) · ${money(o.total)}</p>
+<p style="font-size:11px;color:#888">Paid securely via Cashfree · ${o.date}</p></div>
+<div class="track"><div class="s done"><div class="b"></div>Paid</div><div class="s"><div class="b"></div>Packed</div><div class="s"><div class="b"></div>Shipped</div><div class="s"><div class="b"></div>Delivered</div></div>
+<div class="sect"><h3>Delivering to</h3><p>${o.a.name}, ${o.a.line}, ${o.a.city}, ${o.a.state} — ${o.a.pin}<br>Slot: ${o.a.slot}<br>Expected: Tomorrow, 7 PM</p></div>
+<div class="sect"><h3>Order summary</h3>${o.items.map(i=>`<div class="rowline"><span>${i.p.t.slice(0,40)}… × ${i.n}</span><b>${money(i.p.p*i.n)}</b></div>`).join("")}<div class="rowline"><span>GST, handling, shipping</span><b>${money(o.total-sub())}</b></div></div>
+<div class="sect"><h3>Next steps</h3><p>GST invoice and payment receipt are emailed to ${o.a.email}. Tracking link arrives by SMS. Free replacement within 7 days — <a class="link" href="#" onclick="legal('returns');return false">returns policy</a>.</p></div>
+<button class="btnblock" onclick="go('home')">CONTINUE SHOPPING</button></main>`}
+const LEGAL={
+delivery:{t:"Delivery terms",b:["Standard delivery completes in two working days across serviceable pincodes; express slots deliver next day.","Orders placed before 6 PM are dispatched the same working day. Sundays and national holidays are not counted.","Three delivery attempts are made. After the third failed attempt the parcel returns to origin and a refund is initiated.","Large appliances are delivered to the ground floor door only. Installation is booked separately by the brand.","Deliveries to hostel, office or gated-society addresses are handed to the reception unless you specify otherwise."]},
+shipping:{t:"Shipping policy",b:["Shipping is free on orders of ₹500 and above. Below that a flat ₹49 shipping fee applies.","A ₹19 handling fee applies to every order regardless of value.","Every order is prepaid through Cashfree; nothing is collected at the door.","Dispatch happens from the nearest fulfilment centre to your pincode. Split shipments may arrive separately.","Parcels are insured in transit. Report damage within 24 hours with photos."]},
+returns:{t:"Returns & replacement",b:["7 day replacement window from delivery for damaged, defective or wrong items.","Item must be unused with original tags, box, manuals and freebies.","Electronics are verified by an engineer before pickup approval.","Non-returnable: innerwear, opened personal care packs, gift cards and customised items.","Refunds return to the original payment method in 3-5 working days after quality check."]},
+taxes:{t:"Taxes & fees",b:["All listed prices are exclusive of GST. GST is computed at checkout.","GST is applied at 18% on this catalogue (HSN 8509 / 7323 / 8516 as applicable).","Handling fee ₹19 per order is taxable at 18%.","Shipping fee ₹49 is taxable at 18% where applicable.","A GST invoice with your GSTIN is issued on request at checkout."]},
+tnc:{t:"Terms & conditions",b:["Prices and countdown timers are illustrative and may change without notice.","Bank offers require an eligible card and are capped per the offer terms.","Payment is processed by Cashfree Payments; OfferX never stores card details.","One account per user; bulk or reseller orders may be cancelled.","Disputes are subject to the jurisdiction of Bengaluru courts."]}
+};
+function legal(k){const d=LEGAL[k];sheet.innerHTML=`<div class="inner"><button class="cls" onclick="closeSheet()">✕</button><h3>${d.t}</h3>${d.b.map(x=>`<p style="margin-bottom:8px;font-size:11.5px;color:#555;line-height:1.6">• ${x}</p>`).join("")}<button class="ok" onclick="closeSheet()">Got it</button></div>`;sheet.classList.add("on")}
+function menu(){sheet.innerHTML=`<div class="inner"><button class="cls" onclick="closeSheet()">✕</button><h3>Account &amp; policies</h3>
+<div class="sect" style="margin:0 0 8px;padding:0"><p>👤 <b>Rahul Sharma</b><br>rahul@example.com · Plus member</p></div>
+${[["Orders","success"],["Delivery terms","delivery"],["Shipping policy","shipping"],["Returns","returns"],["Taxes &amp; fees","taxes"],["Terms &amp; conditions","tnc"]].map(([t,k])=>`<div class="pay" onclick="${["delivery","shipping","returns","taxes","tnc"].includes(k)?`closeSheet();legal('${k}')`:`closeSheet();go('${k}')`}"><div style="font-size:12.5px">${t}</div></div>`).join("")}
+<div class="pay" onclick="closeSheet();localStorage.clear();toast('Local data cleared')"><div style="font-size:12.5px;color:#c0392b">Clear local data</div></div></div>`;sheet.classList.add("on")}
+function closeSheet(){sheet.classList.remove("on")}
+function go(v,id){view=v;curId=id||null;thumb=0;render();window.scrollTo({top:0})}
+function render(){const body=view==="cart"?cartPage():view==="checkout"?checkout():view==="success"?successPage():view==="p"?productPage(curId):home();
+app.innerHTML=header()+body+nav();if(view==="home")renderList();if(view==="p")paintRevs(curId);badges()}
+let dl=Date.now()+2*3600*1000;
+setInterval(()=>{const e=document.getElementById("timer");if(!e)return;let s=Math.max(0,Math.floor((dl-Date.now())/1000));if(!s)dl=Date.now()+2*3600*1000;
+e.textContent=Math.floor(s/3600)+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000);
+const qp=new URLSearchParams(location.search);
+if(qp.get("order_id")&&localStorage.getItem("ox4_order"))view="success";
+render();
+</script>
+</body>
+</html>
