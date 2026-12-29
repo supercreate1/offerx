@@ -411,7 +411,8 @@ return `<main><div class="crumb"><span class="backbtn" onclick="go('cart')">←<
 <div class="sect" style="margin:8px 0 12px"><p>By paying you accept the <a class="link" href="#" onclick="legal('tnc');return false">terms of sale</a>, <a class="link" href="#" onclick="legal('shipping');return false">shipping</a> and <a class="link" href="#" onclick="legal('returns');return false">returns</a> policies.</p></div></main>`}
 function snap(oid,total,a){return{oid,total,a,date:new Date().toLocaleString("en-IN"),items:Object.entries(cart).map(([id,n])=>({p:byId(id),n}))}}
 async function placeOrder(){
- if(busy)return;const v=i=>document.getElementById(i).value.trim();
+ if(busy)return;
+ const v=i=>document.getElementById(i).value.trim();
  const a={name:v("f_name"),phone:v("f_phone"),email:v("f_email"),pin:v("f_pin"),line:v("f_line"),city:v("f_city"),state:v("f_state"),slot:document.getElementById("f_slot").value};
  if(!a.name||!a.line||!a.city)return toast("Fill name, address and city");
  if(!/^\d{10}$/.test(a.phone))return toast("Enter a valid 10 digit mobile");
@@ -419,12 +420,14 @@ async function placeOrder(){
  if(!/^\S+@\S+\.\S+$/.test(a.email))return toast("Enter a valid email");
  addr=a;localStorage.setItem("ox10_addr",JSON.stringify(a));
  const total=grand();busy=true;render();
- try{const r=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:total,customer:{name:a.name,phone:a.phone,email:a.email}})});
-  if(!r.ok)throw 0;const d=await r.json();
-  localStorage.setItem("ox10_order",JSON.stringify(snap(d.order_id,total,a)));cart={};save();
-  if(window.Cashfree){const cf=Cashfree({mode:d.env||"sandbox"});await cf.checkout({paymentSessionId:d.payment_session_id,redirectTarget:"_self"})}
-  else location.href="/?order_id="+d.order_id;
- }catch(e){localStorage.setItem("ox10_order",JSON.stringify(snap("FK"+Date.now(),total,a)));cart={};save();busy=false;toast("Demo mode — payment simulated");go("success")}
+ try{
+   const r=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:total,customer:{name:a.name,phone:a.phone,email:a.email}})});
+   if(!r.ok)throw new Error(await r.text());
+   const d=await r.json();
+   localStorage.setItem("ox10_order",JSON.stringify(snap(d.order_id,total,a)));
+   cart={};save();
+   location.href=d.link_url;
+ }catch(e){busy=false;render();alert("Payment could not start.\n\n"+(e&&e.message?e.message:"Unknown error"))}
 }
 function successPage(){const o=JSON.parse(localStorage.getItem("ox10_order")||"null");if(!o)return home();
 if(window.fbq&&!sessionStorage.getItem("px_"+o.oid)){sessionStorage.setItem("px_"+o.oid,"1");
