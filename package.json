@@ -1,0 +1,8 @@
+{
+  "name": "offerx-diwali",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Storefront with Cashfree checkout",
+  "engines": { "node": ">=20" }
+}
